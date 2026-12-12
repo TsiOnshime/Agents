@@ -8,7 +8,7 @@ import { initScheduler, scheduleTask, registerTaskHandler } from "../scheduler";
 
 initScheduler();
 
-registerTaskHandler("follow_up", async (payload) => {
+registerTaskHandler("follow-up", async (payload) => {
   const { threadId, message } = payload as { threadId: string; message: string};
   const slack = bot.getAdapter("slack");
   await slack.postMessage(threadId, {markdown: message});
